@@ -84,7 +84,7 @@
       }
     ]
   },
-  "description": "Dashboard for Prusa Core One and Core One L\nDoor Adjust variable cannot be fetched from firmware so I've prepared a field where you can write value that fits your printer",
+  "description": "Dashboard for Prusa Core One and Core One L\nDoor Threshold is the limit the firmware uses: about 0 is closed, about 2047 is open",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
@@ -2150,7 +2150,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Metrics WIP",
+      "description": "Power drawn on the 24 V side. The Core One L's heated bed runs on mains voltage and is not included, because the printer does not measure its current.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2244,7 +2244,7 @@
           },
           "disableTextWrap": false,
           "editorMode": "code",
-          "expr": "abs(prusa_curr_inp{printer_address=\"$printer_address\"})  * prusa_volt_bed{printer_address=\"$printer_address\"}",
+          "expr": "abs(prusa_input_current{printer_address=\"$printer_address\"} or prusa_curr_inp{printer_address=\"$printer_address\"}) * (prusa_heater_voltage{printer_address=\"$printer_address\"} or prusa_volt_nozz{printer_address=\"$printer_address\"})",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
           "interval": "1s",
@@ -3134,19 +3134,19 @@
       },
       {
         "current": {
-          "text": "128",
-          "value": "128"
+          "text": "1023",
+          "value": "1023"
         },
         "label": "Door Threshold",
         "name": "door_threshold",
         "options": [
           {
             "selected": true,
-            "text": "128",
-            "value": "128"
+            "text": "1023",
+            "value": "1023"
           }
         ],
-        "query": "128",
+        "query": "1023",
         "type": "textbox"
       }
     ]
